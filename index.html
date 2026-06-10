@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaizen International Education System</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#f5f7ff;
+overflow-x:hidden;
+}
+
+/* Navbar */
+header{
+background:linear-gradient(135deg,#6a11cb,#2575fc);
+padding:15px 8%;
+position:sticky;
+top:0;
+z-index:1000;
+box-shadow:0 4px 15px rgba(0,0,0,0.15);
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+color:white;
+font-size:28px;
+font-weight:bold;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:25px;
+}
+
+nav ul li a{
+color:white;
+text-decoration:none;
+font-weight:600;
+transition:.3s;
+}
+
+nav ul li a:hover{
+color:#ffd700;
+}
+
+.nav-right{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.search-box{
+display:flex;
+align-items:center;
+background:white;
+border-radius:30px;
+padding:5px 10px;
+}
+
+.search-box input{
+border:none;
+outline:none;
+padding:5px;
+}
+
+.search-box i{
+color:#2575fc;
+cursor:pointer;
+}
+
+button{
+cursor:pointer;
+border:none;
+border-radius:25px;
+padding:10px 20px;
+font-weight:bold;
+transition:.3s;
+}
+
+.login-btn{
+background:#ffd700;
+}
+
+.logout-btn{
+background:#ff4d4d;
+color:white;
+display:none;
+}
+
+/* Hero */
+
+.hero{
+min-height:90vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+url('https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1600&q=80');
+background-size:cover;
+background-position:center;
+color:white;
+animation:fadeIn 2s;
+}
+
+.hero-content h1{
+font-size:55px;
+margin-bottom:20px;
+}
+
+.hero-content p{
+font-size:22px;
+margin-bottom:25px;
+}
+
+.hero-content button{
+background:#ffd700;
+font-size:18px;
+}
+
+.hero-content button:hover{
+transform:scale(1.1);
+}
+
+section{
+padding:80px 10%;
+}
+
+.section-title{
+text-align:center;
+font-size:40px;
+color:#2575fc;
+margin-bottom:30px;
+}
+
+.card-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:20px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+#admissionForm{
+max-width:600px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+#admissionForm input,
+#admissionForm select{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:1px solid #ddd;
+border-radius:10px;
+}
+
+#admissionForm button{
+background:#2575fc;
+color:white;
+width:100%;
+}
+
+.success{
+color:green;
+text-align:center;
+margin-top:10px;
+font-weight:bold;
+}
+
+/* Contact */
+.contact-box{
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+/* Chatbox */
+.chat-toggle{
+position:fixed;
+right:20px;
+bottom:90px;
+background:#2575fc;
+color:white;
+width:60px;
+height:60px;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:22px;
+cursor:pointer;
+z-index:999;
+}
+
+.chatbox{
+position:fixed;
+right:20px;
+bottom:160px;
+width:320px;
+background:white;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 5px 20px rgba(0,0,0,.2);
+display:none;
+z-index:999;
+}
+
+.chat-header{
+background:#2575fc;
+color:white;
+padding:12px;
+}
+
+.chat-body{
+height:250px;
+overflow-y:auto;
+padding:10px;
+}
+
+.chat-footer{
+display:flex;
+}
+
+.chat-footer input{
+flex:1;
+padding:10px;
+border:none;
+outline:none;
+}
+
+.chat-footer button{
+border-radius:0;
+background:#2575fc;
+color:white;
+}
+
+/* WhatsApp */
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+color:white;
+width:60px;
+height:60px;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:32px;
+text-decoration:none;
+z-index:999;
+}
+
+/* Login Modal */
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.5);
+justify-content:center;
+align-items:center;
+}
+
+.modal-content{
+background:white;
+padding:30px;
+border-radius:20px;
+width:350px;
+}
+
+.modal-content input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:1px solid #ddd;
+border-radius:10px;
+}
+
+.modal-content button{
+background:#2575fc;
+color:white;
+width:100%;
+}
+
+footer{
+background:#2575fc;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+@keyframes fadeIn{
+from{opacity:0}
+to{opacity:1}
+}
+
+@media(max-width:768px){
+nav{
+flex-direction:column;
+gap:15px;
+}
+
+nav ul{
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.hero-content h1{
+font-size:35px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<div class="logo">KAIZEN SCHOOL</div>
+
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#academics">Academics</a></li>
+<li><a href="#admission">Admission</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+<div class="nav-right">
+
+<div class="search-box">
+<input type="text" id="searchInput" placeholder="Search...">
+<i class="fas fa-search" onclick="searchContent()"></i>
+</div>
+
+<button class="login-btn" onclick="openLogin()">Login</button>
+<button class="logout-btn" id="logoutBtn" onclick="logout()">Logout</button>
+
+</div>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<div class="hero-content">
+<h1>Kaizen International Education System</h1>
+<p>Quality Education For A Better Future</p>
+<button onclick="document.getElementById('admission').scrollIntoView()">Apply Now</button>
+</div>
+</section>
+
+<section id="about">
+<h2 class="section-title">About Us</h2>
+<div class="card">
+<p>
+Kaizen International Education System provides quality education with modern teaching methods,
+creative learning, and character building.
+</p>
+</div>
+</section>
+
+<section id="academics">
+<h2 class="section-title">Academics</h2>
+
+<div class="card-container">
+
+<div class="card">
+<h3>Primary Education</h3>
+<p>Strong foundation for young learners.</p>
+</div>
+
+<div class="card">
+<h3>Middle Classes</h3>
+<p>Skill development and academic excellence.</p>
+</div>
+
+<div class="card">
+<h3>Secondary Education</h3>
+<p>Preparing students for future success.</p>
+</div>
+
+</div>
+</section>
+
+<section id="admission">
+<h2 class="section-title">Admission Form</h2>
+
+<form id="admissionForm">
+
+<input type="text" id="studentName" placeholder="Student Name">
+
+<input type="email" id="studentEmail" placeholder="Email">
+
+<select id="studentClass">
+<option value="">Select Class</option>
+<option>Play Group</option>
+<option>Nursery</option>
+<option>KG</option>
+<option>Grade 1</option>
+<option>Grade 2</option>
+<option>Grade 3</option>
+<option>Grade 4</option>
+<option>Grade 5</option>
+<option>Grade 6</option>
+<option>Grade 7</option>
+<option>Grade 8</option>
+</select>
+
+<button type="submit">Submit Admission</button>
+
+<div class="success" id="successMsg"></div>
+
+</form>
+</section>
+
+<section id="contact">
+<h2 class="section-title">Contact Us</h2>
+
+<div class="contact-box">
+<p><strong>Email:</strong> kaizenedusystem@gmail.com</p>
+<p><strong>Phone:</strong> 0300 7716454</p>
+<p><strong>Address:</strong> Malakwal Road, Abdullah Market, opposite the Shell Pump, Bhera</p>
+</div>
+</section>
+
+<footer>
+© 2026 Kaizen International Education System. All Rights Reserved.
+</footer>
+
+<!-- Login Modal -->
+<div class="modal" id="loginModal">
+<div class="modal-content">
+
+<h2>Login</h2>
+
+<input type="text" id="username" placeholder="Username">
+
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+</div>
+</div>
+
+<!-- Chat Button -->
+<div class="chat-toggle" onclick="toggleChat()">
+<i class="fas fa-comments"></i>
+</div>
+
+<!-- Chatbox -->
+<div class="chatbox" id="chatbox">
+
+<div class="chat-header">
+AI Assistant
+</div>
+
+<div class="chat-body" id="chatBody">
+<p><b>AI:</b> Welcome to Kaizen School. How may I help you?</p>
+</div>
+
+<div class="chat-footer">
+<input type="text" id="chatInput">
+<button onclick="sendMessage()">Send</button>
+</div>
+
+</div>
+
+<!-- WhatsApp -->
+<a class="whatsapp"
+href="https://wa.me/923007716454"
+target="_blank">
+<i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+
+/* Search */
+function searchContent(){
+let input=document.getElementById("searchInput").value.toLowerCase();
+let body=document.body.innerText.toLowerCase();
+
+if(body.includes(input)){
+alert("Content Found!");
+}else{
+alert("No Match Found!");
+}
+}
+
+/* Login System */
+function openLogin(){
+document.getElementById("loginModal").style.display="flex";
+}
+
+function login(){
+
+let user=document.getElementById("username").value;
+let pass=document.getElementById("password").value;
+
+if(user==="" || pass===""){
+alert("Please fill all fields");
+return;
+}
+
+sessionStorage.setItem("loggedIn","true");
+localStorage.setItem("username",user);
+
+document.querySelector(".login-btn").style.display="none";
+document.getElementById("logoutBtn").style.display="inline-block";
+
+document.getElementById("loginModal").style.display="none";
+
+alert("Login Successful");
+}
+
+function logout(){
+sessionStorage.removeItem("loggedIn");
+localStorage.removeItem("username");
+
+document.querySelector(".login-btn").style.display="inline-block";
+document.getElementById("logoutBtn").style.display="none";
+
+alert("Logged Out");
+}
+
+window.onload=function(){
+
+if(sessionStorage.getItem("loggedIn")==="true"){
+document.querySelector(".login-btn").style.display="none";
+document.getElementById("logoutBtn").style.display="inline-block";
+}
+
+}
+
+/* Admission Form */
+document.getElementById("admissionForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let name=document.getElementById("studentName").value;
+let email=document.getElementById("studentEmail").value;
+let cls=document.getElementById("studentClass").value;
+
+if(name==="" || email==="" || cls===""){
+alert("Please complete all fields");
+return;
+}
+
+document.getElementById("successMsg").innerHTML=
+"Admission Submitted Successfully!";
+
+this.reset();
+
+});
+
+/* Chat */
+
+function toggleChat(){
+
+let chat=document.getElementById("chatbox");
+
+if(chat.style.display==="block"){
+chat.style.display="none";
+}else{
+chat.style.display="block";
+}
+
+}
+
+function sendMessage(){
+
+let input=document.getElementById("chatInput");
+
+if(input.value==="") return;
+
+let chat=document.getElementById("chatBody");
+
+chat.innerHTML+=`<p><b>You:</b> ${input.value}</p>`;
+
+setTimeout(()=>{
+chat.innerHTML+=`<p><b>AI:</b> Thank you for your message. Our team will contact you soon.</p>`;
+chat.scrollTop=chat.scrollHeight;
+},500);
+
+input.value="";
+}
+
+window.onclick=function(e){
+let modal=document.getElementById("loginModal");
+if(e.target===modal){
+modal.style.display="none";
+}
+}
+
+</script>
+
+</body>
+</html>
